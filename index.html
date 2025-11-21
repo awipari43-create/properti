@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxProperty - Solusi Properti Terbaik Anda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1073&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .property-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-home text-blue-500 text-2xl mr-2"></i>
+                <span class="text-xl font-bold text-gray-800">LuxProperty</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-blue-500 font-medium">Beranda</a>
+                <a href="#properties" class="text-gray-700 hover:text-blue-500 font-medium">Properti</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-500 font-medium">Tentang</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-500 font-medium">Layanan</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-blue-500 font-medium">Testimoni</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-500 font-medium">Kontak</a>
+            </nav>
+            
+            <div class="hidden md:flex items-center space-x-4">
+                <button class="px-4 py-2 text-blue-500 font-medium hover:bg-blue-50 rounded-lg">Masuk</button>
+                <button class="px-4 py-2 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition">Daftar</button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#" class="text-gray-700 hover:text-blue-500 font-medium">Beranda</a>
+                <a href="#properties" class="text-gray-700 hover:text-blue-500 font-medium">Properti</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-500 font-medium">Tentang</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-500 font-medium">Layanan</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-blue-500 font-medium">Testimoni</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-500 font-medium">Kontak</a>
+                <div class="pt-4 border-t border-gray-200 flex space-x-4">
+                    <button class="px-4 py-2 text-blue-500 font-medium hover:bg-blue-50 rounded-lg w-full">Masuk</button>
+                    <button class="px-4 py-2 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition w-full">Daftar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Temukan Rumah Impian Anda</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">Kami menyediakan solusi properti terbaik dengan layanan profesional dan terpercaya</p>
+            
+            <!-- Search Form -->
+            <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2 text-left">Lokasi</label>
+                        <div class="relative">
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Cari lokasi...">
+                            <i class="fas fa-map-marker-alt absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2 text-left">Tipe Properti</label>
+                        <div class="relative">
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none">
+                                <option>Semua Tipe</option>
+                                <option>Rumah</option>
+                                <option>Apartemen</option>
+                                <option>Villa</option>
+                                <option>Tanah</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-medium mb-2 text-left">Harga</label>
+                        <div class="relative">
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none">
+                                <option>Semua Harga</option>
+                                <option>Rp 500 Juta - 1 Miliar</option>
+                                <option>Rp 1 - 2 Miliar</option>
+                                <option>Rp 2 - 5 Miliar</option>
+                                <option>Rp 5 Miliar+</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-4 rounded-lg transition flex items-center justify-center">
+                            <i class="fas fa-search mr-2"></i> Cari
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-card bg-white p-6 rounded-lg shadow-md text-center border border-gray-100">
+                    <div class="text-3xl font-bold text-blue-500 mb-2">1,250+</div>
+                    <div class="text-gray-600">Properti Terjual</div>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-lg shadow-md text-center border border-gray-100">
+                    <div class="text-3xl font-bold text-blue-500 mb-2">500+</div>
+                    <div class="text-gray-600">Klien Puas</div>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-lg shadow-md text-center border border-gray-100">
+                    <div class="text-3xl font-bold text-blue-500 mb-2">15+</div>
+                    <div class="text-gray-600">Tahun Pengalaman</div>
+                </div>
+                <div class="stat-card bg-white p-6 rounded-lg shadow-md text-center border border-gray-100">
+                    <div class="text-3xl font-bold text-blue-500 mb-2">50+</div>
+                    <div class="text-gray-600">Penghargaan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section id="properties" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Properti Unggulan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Temukan pilihan properti terbaik kami dengan lokasi strategis dan fasilitas lengkap</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Modern House" class="property-image">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">Hot Deal</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Rumah Modern di Pondok Indah</h3>
+                            <span class="text-blue-500 font-bold text-xl">Rp 3.5M</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Jakarta Selatan</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-bed mr-2"></i>
+                                <span>4 Kamar</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bath mr-2"></i>
+                                <span>3 Kamar Mandi</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-vector-square mr-2"></i>
+                                <span>250 m²</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Apartment" class="property-image">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">Baru</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Apartemen Mewah SCBD</h3>
+                            <span class="text-blue-500 font-bold text-xl">Rp 2.1M</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Jakarta Pusat</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-bed mr-2"></i>
+                                <span>2 Kamar</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bath mr-2"></i>
+                                <span>2 Kamar Mandi</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-vector-square mr-2"></i>
+                                <span>85 m²</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition">Lihat Detail</button>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Villa" class="property-image">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Villa Eksklusif Puncak</h3>
+                            <span class="text-blue-500 font-bold text-xl">Rp 5.8M</span>
+                        </div>
+                        <div class="flex items-center text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Bogor</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-bed mr-2"></i>
+                                <span>5 Kamar</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bath mr-2"></i>
+                                <span>4 Kamar Mandi</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-vector-square mr-2"></i>
+                                <span>450 m²</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition">Lihat Detail</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="px-6 py-3 bg-white border border-blue-500 text-blue-500 font-medium rounded-lg hover:bg-blue-50 transition">Lihat Semua Properti</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Layanan Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kami menyediakan berbagai layanan properti untuk memenuhi kebutuhan Anda</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-home text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Jual Beli Properti</h3>
+                    <p class="text-gray-600">Layanan jual beli properti dengan proses yang aman, transparan, dan menguntungkan.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Sewa Menyewa</h3>
+                    <p class="text-gray-600">Solusi sewa properti dengan pilihan terbaik dan proses yang mudah dan cepat.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Konsultasi Investasi</h3>
+                    <p class="text-gray-600">Konsultasi investasi properti untuk membantu Anda membuat keputusan yang tepat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Apa Kata Klien Kami</h2>
+                <p class="max-w-2xl mx-auto">Dengarkan pengalaman langsung dari klien yang telah menggunakan layanan kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Sangat puas dengan pelayanan LuxProperty. Proses jual beli rumah saya berjalan lancar dan transparan. Terima kasih!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Budi Santoso</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Tim LuxProperty sangat profesional. Mereka membantu saya menemukan apartemen yang sesuai dengan budget dan kebutuhan."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Maya Sari</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Proses sewa rumah melalui LuxProperty sangat mudah dan cepat. Agennya responsif dan membantu sekali."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Tentang LuxProperty</h2>
+                    <p class="text-gray-600 mb-6">LuxProperty telah menjadi mitra terpercaya dalam industri properti selama lebih dari 15 tahun. Kami berkomitmen untuk memberikan layanan terbaik dengan integritas dan profesionalisme.</p>
+                    <p class="text-gray-600 mb-6">Dengan tim yang berpengalaman dan berpengetahuan luas di bidang properti, kami siap membantu mewujudkan impian Anda memiliki rumah idaman.</p>
+                    <div class="flex space-x-4">
+                        <button class="px-6 py-3 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition">Pelajari Lebih</button>
+                        <button class="px-6 py-3 bg-white border border-blue-500 text-blue-500 font-medium rounded-lg hover:bg-blue-50 transition">Hubungi Kami</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <i class="fas fa-award text-blue-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-gray-800 mb-2">Berkualitas</h3>
+                            <p class="text-gray-600 text-sm">Hanya properti terbaik yang kami tawarkan</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <i class="fas fa-shield-alt text-blue-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-gray-800 mb-2">Aman</h3>
+                            <p class="text-gray-600 text-sm">Transaksi aman dan terjamin</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <i class="fas fa-clock text-blue-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-gray-800 mb-2">Cepat</h3>
+                            <p class="text-gray-600 text-sm">Proses yang efisien dan cepat</p>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <i class="fas fa-headset text-blue-500 text-3xl mb-4"></i>
+                            <h3 class="font-bold text-gray-800 mb-2">Support 24/7</h3>
+                            <p class="text-gray-600 text-sm">Layanan dukungan setiap saat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-blue-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Berlangganan Newsletter</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">Dapatkan informasi terbaru tentang properti dan penawaran spesial langsung di inbox Anda</p>
+            
+            <div class="max-w-xl mx-auto flex">
+                <input type="email" placeholder="Masukkan email Anda" class="flex-grow px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-3 rounded-r-lg transition">Berlangganan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Hubungi Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kami siap membantu menjawab pertanyaan dan kebutuhan properti Anda</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Informasi Kontak</h3>
+                        
+                        <div class="flex items-start mb-6">
+                            <i class="fas fa-map-marker-alt text-blue-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Alamat</h4>
+                                <p class="text-gray-600">Jl. Sudirman No. 123, Jakarta Selatan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-6">
+                            <i class="fas fa-phone text-blue-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Telepon</h4>
+                                <p class="text-gray-600">+62 21 1234 5678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-6">
+                            <i class="fas fa-envelope text-blue-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Email</h4>
+                                <p class="text-gray-600">info@luxproperty.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-blue-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-medium text-gray-800">Jam Operasional</h4>
+                                <p class="text-gray-600">Senin - Jumat: 09.00 - 18.00</p>
+                                <p class="text-gray-600">Sabtu: 09.00 - 15.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+                        
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">Nama Lengkap</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Subjek</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Pesan</label>
+                                <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            
+                            <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-home text-blue-400 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">LuxProperty</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Solusi terbaik untuk kebutuhan properti Anda dengan layanan profesional dan terpercaya.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Tautan Cepat</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Beranda</a></li>
+                        <li><a href="#properties" class="text-gray-400 hover:text-white transition">Properti</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Layanan</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Testimoni</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Layanan</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Jual Properti</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Beli Properti</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sewa Properti</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Konsultasi Investasi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Management</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Kontak</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span>Jl. Sudirman No. 123, Jakarta Selatan</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-blue-400"></i>
+                            <span>+62 21 1234 5678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>info@luxproperty.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 LuxProperty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-blue-500 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition hidden">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Property Card Hover Effect
+        const propertyCards = document.querySelectorAll('.property-card');
+        
+        propertyCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Testimonial Card Hover Effect
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        
+        testimonialCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.03)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
